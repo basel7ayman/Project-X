@@ -1,58 +1,80 @@
 DHEA - THREE YEARS OF US
-Standalone page source
+========================
 
-WHAT IS IN THIS FOLDER
-  index.html   the whole page in one file: HTML, CSS, JS and the balloon
-               artwork are all inside it. No other files, no build step,
-               nothing is downloaded from the internet.
-  README.txt   this file
+A romantic, responsive anniversary gift website for Dhea. It is a static
+website with no build step, package installation, or external dependencies.
 
-PUT IT ONLINE (VERCEL)
-  1. Put index.html in an empty folder.
-  2. Run:  vercel --prod
-     (or drop the folder on https://vercel.com/new)
-  That is all. Any static host works the same way: Netlify, GitHub Pages,
-  Cloudflare Pages, or a plain folder on any server.
+FILES
+-----
+  index.html       The complete website: HTML, CSS, and JavaScript.
+  images/          The seven numbered memories plus the cover image.
+  README.txt       This guide.
 
-ADD A PHOTO TO A STORY CARD
-  Each of the three cards has an empty frame:
-      <div class="anni-photo">
-          <span class="anni-photo-empty" aria-hidden="true">♥</span>
-      </div>
-  Replace the <span> line with an image:
-      <img src="photos/moment-1.jpg" alt="The day we met" loading="lazy">
-  If the image sits next to index.html in the same folder, deploy that folder
-  with the photos inside. If you want to keep index.html as one single file,
-  use a data URL instead: src="data:image/jpeg;base64,..." - that is how the
-  balloon artwork is embedded.
-  The three cards are: 29 June 2023 / 2023 Japan / 28 December 2023.
+IMAGES
+------
+The website uses these local images throughout the timeline and gallery:
 
-ADD THE VOICE MESSAGE OR VIDEO
-  The last message stays hidden until she taps "yesssss". In the script, in
-  the function called accept(), there is a comment marked MEDIA SLOT. Add one
-  line under the "Happy third anniversary" line:
-      <audio class="anni-media" src="for-dhea.mp3" controls preload="none"></audio>
-  or, for a video:
-      <video class="anni-media" src="for-dhea.mp4" controls playsinline preload="none"></video>
-  and put the file next to index.html.
+  images/1.jpeg through images/7.jpeg
+  images/cover.jpeg
 
-FONTS
-  The page uses the fonts already on the phone or computer: a serif for the
-  big title, the system sans for text. Nothing is downloaded, so you are not
-  serving a licensed font from your own domain.
+Keep the images folder beside index.html when copying or deploying the site.
 
-WHAT THE PAGE DOES
-  - hero with the three heart balloons, "your way to jump", the since date
-  - the balloon patch: they rise as she scrolls, wiggle, and burst into
-    sprinkles when tapped
-  - the story timeline with a photo frame on every card
-  - the dates that matter, and the Egypt/Indonesia line
-  - "Do you love me?": "yes" runs away from the finger or the mouse,
-    "yesssss" is the real one
-  - the closing line changes on every tap of "yesssss", and the final
-    "I love you too." block appears only then
-  - with the phone's Reduce Motion setting on, all motion switches off
+IMPORTANT DATES
+---------------
+  28 June 2023       The day we met
+  28 December 2023   The day we became us / anniversary
+  20 August 2024     Dhea's graduation
+  October 2024       Japan
+
+FEATURES
+--------
+  - A cover page that locks scrolling until the opening button is clicked.
+  - A soft upward cover transition with a balloon-pop sound effect.
+  - Responsive layouts for phones, tablets, laptops, and large screens.
+  - Romantic colors, hearts, kisses, floating emojis, sparks, gifts, and
+    animated decorations.
+  - Clickable balloons that pop with sound, fly upward like helium balloons,
+    and return after five seconds.
+  - A date-ordered love story timeline and photo gallery.
+  - A romantic Egypt/Indonesia message about staying close across distance.
+  - A playful fake Yes button that dodges attempts to click it.
+  - After five seconds of trying, a small dramatic romantic scene appears.
+  - The fake Yes button disappears when the scene closes, then the real
+    "yesssss" button is revealed only when it scrolls into view.
+  - Every tap of the final button replaces the previous romantic quote with a
+    new quote written for Dhea.
+  - Kiss balloons appear at the end of the page.
+  - A final love message appears after accepting.
+  - Scroll progress, dramatic reveal animations, and a back-to-top control.
+  - Reduced-motion support for visitors who prefer fewer animations.
+
+DEPLOYMENT
+----------
+This is a static site. Upload the entire folder, including the images folder,
+to GitHub Pages, Vercel, Netlify, Cloudflare Pages, or any ordinary web server.
+
+For GitHub Pages, create a repository, upload index.html and the images folder,
+then enable Pages from the repository's Settings > Pages section. Select the
+main branch and root folder. GitHub will show the published Pages URL.
+
+VOICE MESSAGE OR VIDEO
+----------------------
+The final message contains a MEDIA SLOT in the accept() function inside
+index.html. Add an audio or video element there if you want to include a
+personal message:
+
+  <audio class="anni-media" src="for-dhea.mp3" controls preload="none"></audio>
+
+or:
+
+  <video class="anni-media" src="for-dhea.mp4" controls playsinline preload="none"></video>
+
+Place the media file beside index.html before deploying.
 
 NOTES
-  - The page needs JavaScript on (every phone has it).
-  - Everything is in one file, so there is nothing to install or compile.
+-----
+  - JavaScript must be enabled; it is enabled by default on modern phones and
+    browsers.
+  - Keep the relative paths unchanged so the images load correctly.
+  - No fonts, frameworks, libraries, or content are downloaded from the web.
+  - Audio starts after user interaction because of browser autoplay rules.
